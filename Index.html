@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DeveloperThecrew</title>
+    <style>
+        body { background-color: #1e1f22; color: #dbdee1; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background-color: #2b2d31; padding: 25px; border-radius: 10px; width: 90%; max-width: 500px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); border: 2px solid #5865f2; }
+        .link-item { background: #313338; border: 1px solid #444; padding: 15px; margin: 10px 0; border-radius: 5px; cursor: pointer; text-align: center; transition: 0.2s; }
+        .link-item:hover { border-color: #5865f2; background: #3c3e44; }
+        .url-text { color: #00aff4; font-family: monospace; font-size: 11px; word-break: break-all; }
+        
+        /* PLAYER VIEW STYLES */
+        #player-view { display: none; }
+        .nitro-banner { background: linear-gradient(135deg, #7c4dff, #303f9f); padding: 30px; border-radius: 8px 8px 0 0; text-align: center; margin: -25px -25px 20px -25px; }
+        input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 4px; border: none; background: #1e1f22; color: white; box-sizing: border-box; }
+        .btn { background-color: #5865f2; color: white; border: none; padding: 12px; width: 100%; border-radius: 3px; font-weight: bold; cursor: pointer; }
+        .error-msg { color: #f23f42; font-weight: bold; border: 1px solid #f23f42; padding: 10px; margin-top: 20px; font-size: 13px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div id="admin-hub" class="container">
+        <h2 style="color:white; margin:0 0 10px 0;">Admin Command Center</h2>
+        <p style="font-size:12px; color:#b5bac1;">TAP A BUTTON TO COPY YOUR <b>DLSCORD</b> LINK:</p>
+        
+        <div id="gen-list"></div>
+        <p style="font-size:10px; color:#80848e; margin-top:20px;">* Each link has a unique suffix for the 4-player pool.</p>
+    </div>
+
+    <div id="player-view" class="container" style="border:none;">
+        <div class="nitro-banner">
+            <div style="font-size:28px; font-weight:900; color:white; letter-spacing:3px;">NITRO</div>
+            <img src="https://discord.com/assets/23c4a25032a96996d93e15777a82c4f4.svg" width="100" style="margin-top:10px;">
+        </div>
+        <h2 style="color:white; margin:0;">You got a promotion gift!</h2>
+        <p style="font-size:14px;">Enter your username to verify and claim.</p>
+        
+        <input type="text" id="target-user" placeholder="Discord Username">
+        <button class="btn" onclick="runLogin()">Login & Claim</button>
+        
+        <div id="console" style="display:none; font-family:monospace; font-size:12px; color:#23a559; text-align:left; margin-top:15px;"></div>
+    </div>
+
+    <script>
+        const base = "https://dlscord.gift/PZ76qKbfX8G8hjTKUKYjZn";
+        const list = document.getElementById('gen-list');
+
+        // Generate 5 Links
+        for (let i = 1; i <= 5; i++) {
+            const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const fullURL = base + randomSuffix;
+            const div = document.createElement('div');
+            div.className = 'link-item';
+            div.onclick = () => {
+                copyToClipboard(fullURL);
+                showPreview();
+            };
+            div.innerHTML = `<div class="url-text">${fullURL}</div><div style="font-size:10px; margin-top:5px; color:#80848e;">TAP TO COPY MIRROR ${i}</div>`;
+            list.appendChild(div);
+        }
+
+        function copyToClipboard(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            alert("Copied to clipboard: " + text);
+        }
+
+        function showPreview() {
+            document.getElementById('admin-hub').style.display = 'none';
+            document.getElementById('player-view').style.display = 'block';
+        }
+
+        function runLogin() {
+            const user = document.getElementById('target-user').value;
+            const con = document.getElementById('console');
+            if(!user) return;
+
+            con.style.display = 'block';
+            con.innerHTML = "> Accessing dlscord.gift database...<br>";
+            
+            setTimeout(() => { con.innerHTML += `> User recognized: ${user}#0000<br>`; }, 1200);
+            setTimeout(() => { con.innerHTML += "> Validating Admin token...<br>"; }, 2200);
+            setTimeout(() => { 
+                con.innerHTML = `<div class="error-msg">Hello, something went wrong. Please contact <b>zain1233459alt90</b> on discord for further information about this error.</div>`;
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
